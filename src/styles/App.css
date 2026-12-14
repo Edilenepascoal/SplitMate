@@ -1,0 +1,197 @@
+.app {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 324px;
+    background: var(--navy-900);
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+/* Topo */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 18px;
+    padding-bottom: 18px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 19px;
+    color: var(--white);
+    letter-spacing: -0.02em;
+}
+
+.topbar__tagline {
+    font-size: 11px;
+    color: #c9d6de;
+    letter-spacing: 0.02em;
+}
+
+/* Hero */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 32px;
+    align-items: start;
+    padding-top: 22px;
+    padding-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 0.98;
+    font-weight: 800;
+    color: var(--white);
+    margin: 10px 0 18px;
+}
+
+.accent {
+    color: var(--mint-400);
+}
+
+.hero__lead {
+    color: #c9d6de;
+    max-width: 380px;
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+/* Cartão de totais */
+.totals {
+    background: var(--navy-800);
+    border: 1px solid var(--navy-600);
+    border-radius: var(--radius-lg);
+    padding: 16px 17px 17px;
+    color: var(--white);
+}
+
+.totals__label {
+    font-size: 10px;
+    color: #c9d6de;
+}
+
+.totals__net {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    margin: 4px 0 14px;
+}
+
+.totals__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.totals__box {
+    background: var(--navy-700);
+    border: 1px solid var(--navy-600);
+    border-radius: var(--radius-sm);
+    padding: 10px 10px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.totals__box span {
+    font-size: 9.5px;
+    color: #b8c7d0;
+}
+
+.totals__box strong {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Duas colunas: amigos à esquerda, painel dinâmico à direita */
+.layout {
+    display: grid;
+    grid-template-columns: 276px 1fr;
+    gap: 18px;
+    align-items: start;
+    padding-bottom: 38px;
+    flex: 1;
+}
+
+.layout__right {
+    min-width: 0;
+}
+
+/* Rodapé */
+.footer {
+    background: var(--white);
+    border-top: 1px solid var(--slate-200);
+    position: relative;
+    z-index: 1;
+}
+
+.footer__inner {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    font-size: 10.5px;
+    color: var(--slate-500);
+}
+
+/* Responsivo */
+@media (max-width: 860px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .hero-bg {
+        height: 470px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    /* No telemóvel, quando há um formulário aberto, ele aparece por cima da lista. */
+    .layout--panel-open .layout__right {
+        order: -1;
+    }
+}
+
+@media (max-width: 520px) {
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-bg {
+        height: 450px;
+    }
+
+    .topbar__tagline {
+        display: none;
+    }
+
+    .footer__inner {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
