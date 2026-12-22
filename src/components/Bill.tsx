@@ -14,25 +14,27 @@ function toNumber(value: string): number {
 }
 
 /**
- * O App renderiza <Bill key={friend.id} />: ao mudar de amigo o componente é recriado
- * e os campos voltam ao estado inicial, sem precisar de useEffect para os limpar.
+ * O App renderiza <Bill key={friend.id} />: ao mudar de amigo o componente e recriado
+ * e os campos voltam ao estado inicial, sem precisar de useEffect para ficar a limpar.
  */
 export default function Bill({ friend }: BillProps) {
     const { splitBill, closePanel } = useFriends();
 
-    // Estado local: só este formulário precisa destes valores.
     const [totalInput, setTotalInput] = useState("");
     const [userInput, setUserInput] = useState("");
     const [paidBy, setPaidBy] = useState<Payer>("user");
 
     const total = toNumber(totalInput);
     const userExpense = toNumber(userInput);
-    // Derivado — não é estado: D_amigo = V_total − D_utilizador
+
+    // Derivado: D_amigo = V_total − D_utilizador
     const friendExpense = Number.isFinite(total) && Number.isFinite(userExpense) ? total - userExpense : NaN;
 
     let error: string | null = null;
     if (totalInput !== "" && (!Number.isFinite(total) || total <= 0)) error = "O valor total tem de ser maior que zero.";
+   
     else if (userInput !== "" && (!Number.isFinite(userExpense) || userExpense < 0)) error = "A tua despesa não pode ser negativa.";
+   
     else if (Number.isFinite(total) && Number.isFinite(userExpense) && userExpense > total)
         error = "A tua despesa não pode ser superior ao total da conta.";
 

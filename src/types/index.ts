@@ -10,11 +10,11 @@
 export interface Friend {
     id: string;
     name: string;
-    image: string; // URL da fotografia; string vazia → usam-se as iniciais
+    image: string; // URL da fotografia;
     balance: number;
 }
 
-/** Painel apresentado na área direita. */
+/** Painel apresentado na area direita. */
 export type Panel = "none" | "add" | "bill";
 
 /** Estado global gerido pelo reducer. */
@@ -27,20 +27,20 @@ export interface FriendsState {
 /** Quem pagou a conta. */
 export type Payer = "user" | "friend";
 
-/** Dados do formulário de divisão de despesas. */
+/** Dados do formulario de divisao de despesas. */
 export interface BillFormData {
     total: number;
     userExpense: number;
     paidBy: Payer;
 }
 
-/** Dados do formulário de novo amigo. */
+/** Dados do formulario de novo amigo. */
 export interface NewFriendData {
     name: string;
     image: string;
 }
 
-/** Ações aceites pelo reducer (união discriminada pelo campo type). */
+/** Acoes aceites pelo reducer (uniao discriminada pelo campo type). */
 export type FriendsAction =
     | { type: "OPEN_ADD_FORM" }
     | { type: "CLOSE_PANEL" }

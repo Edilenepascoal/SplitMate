@@ -33,7 +33,7 @@ function Welcome() {
 export default function App() {
     const { state, selectedFriend } = useFriends();
 
-    // Totais derivados da lista — não são guardados no estado.
+    // Totais derivados da lista — nao sao guardados no estado.
     const owed = state.friends.reduce((s, f) => (f.balance > 0 ? s + f.balance : s), 0);
     const owing = state.friends.reduce((s, f) => (f.balance < 0 ? s - f.balance : s), 0);
     const net = owed - owing;

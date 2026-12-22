@@ -2,7 +2,7 @@ import { BillFormData, Friend, FriendsAction, FriendsState } from "../types";
 
 export const STORAGE_KEY = "splitmate:friends";
 
-/** Amigos de exemplo, usados quando não há dados no localStorage. */
+//alguns exemplos
 export const sampleFriends: Friend[] = [
     { id: "f-manuel", name: "Manuel", image: "", balance: -6000 },
     { id: "f-maria", name: "Maria", image: "", balance: 1000 },
@@ -20,7 +20,7 @@ function isFriend(value: unknown): value is Friend {
     );
 }
 
-/** Inicialização preguiçosa do useReducer: lê o localStorage uma única vez. */
+//Inicializar useReduce com as informacoes do localStore
 export function initState(): FriendsState {
     let friends = sampleFriends;
     try {
@@ -30,15 +30,15 @@ export function initState(): FriendsState {
             if (Array.isArray(parsed) && parsed.every(isFriend)) friends = parsed;
         }
     } catch {
-        // dados corrompidos ou localStorage indisponível → usa os exemplos
+        //caso de localStore falhar utilizar o arry de amigos
     }
     return { friends, selectedId: null, panel: "none" };
 }
 
 /**
- * Variação do saldo depois de uma divisão.
- *  - Utilizador pagou → o amigo passa a dever a parte dele (saldo sobe).
- *  - Amigo pagou     → o utilizador passa a dever a sua parte (saldo desce).
+ * Variacao do saldo depois de uma divisao.
+ *  - Utilizador pagou o amigo passa a dever a parte dele (saldo sobe).
+ *  - Amigo pagou o utilizador passa a dever a sua parte (saldo desce).
  */
 export function balanceDelta({ total, userExpense, paidBy }: BillFormData): number {
     const friendExpense = total - userExpense;
@@ -72,7 +72,7 @@ export function friendsReducer(state: FriendsState, action: FriendsAction): Frie
             };
 
         case "SPLIT_BILL": {
-            // Atualiza o saldo e devolve a área direita ao estado inicial.
+            // Atualiza o saldo e devolve a area direita ao estado inicial.
             const updated = friendsReducer(state, { type: "UPDATE_BALANCE", payload: action.payload });
             return { ...updated, selectedId: null, panel: "none" };
         }

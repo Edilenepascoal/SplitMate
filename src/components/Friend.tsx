@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useFriends } from "../context/FriendsContext";
 import { Friend as FriendType } from "../types";
 
-// ---------- utilitários de apresentação (reutilizados no Bill e no AddFriendForm) ----------
 
 export function formatCVE(value: number): string {
     return `${Math.abs(value).toLocaleString("pt-PT")} CVE`;
@@ -32,7 +31,7 @@ interface AvatarProps {
     size?: "md" | "lg";
 }
 
-/** Mostra a fotografia; se não existir ou falhar a carregar, mostra as iniciais. */
+/** Mostra a fotografia; caso falhar a carregar iniciais. */
 export function Avatar({ name, image, tone = "neutral", size = "md" }: AvatarProps) {
     const [failed, setFailed] = useState(false);
     useEffect(() => setFailed(false), [image]);
@@ -49,7 +48,7 @@ export function Avatar({ name, image, tone = "neutral", size = "md" }: AvatarPro
     );
 }
 
-// ---------- cartão do amigo ----------
+// cartao do amigo 
 
 interface FriendProps {
     friend: FriendType;
